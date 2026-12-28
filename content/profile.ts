@@ -12,6 +12,7 @@ export const profile = {
   tagline:
     "I build fast, reliable web products, from frontend frames to backend reels.",
   email: "elik.amuzu@gmail.com",
+  resume: "/Prince-Elikplim-Amuzu-CV.pdf",
   location: "Accra, Ghana",
   socials: [
     { label: "GitHub", href: "https://github.com/elibuilds" },

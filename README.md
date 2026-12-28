@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# buildwitheli
 
-## Getting Started
+Portfolio of **Prince Elikplim Amuzu**, a software engineer based in Accra, Ghana. It's designed like a film: a sticky title card on the left, scenes on the right, with nods to cinema and anime.
 
-First, run the development server:
+## Stack
+
+- [Next.js 16](https://nextjs.org) (App Router, Cache Components, React Compiler)
+- React 19 + TypeScript
+- Tailwind CSS v4
+- GSAP (`@gsap/react`, ScrollTrigger) for motion
+
+## Getting started
+
+Requires Node 24 (see `.nvmrc`).
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script              | What it does                    |
+| ------------------- | ------------------------------- |
+| `npm run dev`       | Start the dev server            |
+| `npm run build`     | Production build                |
+| `npm run typecheck` | Type-check without building     |
+| `npm run lint`      | ESLint                          |
+| `npm run format`    | Format everything with Prettier |
+| `npm run check`     | Typecheck + lint + format check |
 
-## Learn More
+## Editing content
 
-To learn more about Next.js, take a look at the following resources:
+All copy (bio, experience, projects, links) lives in [`content/profile.ts`](content/profile.ts). Components only read from it. The CV download is served from `public/Prince-Elikplim-Amuzu-CV.pdf`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+app/          routes, root layout, global styles + design tokens
+components/   UI building blocks
+content/      site copy and data
+lib/          helpers (cn, shared GSAP setup)
+public/       static files (CV)
+```
 
-## Deploy on Vercel
+## Motion
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All animation respects `prefers-reduced-motion`. CSS motion is disabled in `globals.css`, and GSAP animations should be wrapped in `gsap.matchMedia()` using `MOTION` from `lib/gsap.ts`.

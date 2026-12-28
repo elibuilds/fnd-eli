@@ -42,7 +42,10 @@ export default function Home() {
             </nav>
           </div>
 
-          <ul aria-label="Social media" className="mt-8 flex items-center gap-5">
+          <ul
+            aria-label="Social media"
+            className="mt-8 flex items-center gap-5"
+          >
             {profile.socials.map((s) => (
               <li key={s.label}>
                 <a
