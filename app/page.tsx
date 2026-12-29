@@ -1,19 +1,22 @@
 import type { ReactNode } from "react";
 import { About } from "@/components/about";
+import { EndCredits } from "@/components/end-credits";
 import { Filmography } from "@/components/filmography";
 import { NowShowing } from "@/components/now-showing";
+import { PostCredits } from "@/components/post-credits";
 import { Section } from "@/components/section";
 import { Services } from "@/components/services";
 import { TitleCard } from "@/components/title-card";
 import { TitleSequence } from "@/components/title-sequence";
 import { profile, sections } from "@/content/profile";
 
-// What plays in each scene. Scenes without an entry show a placeholder.
-const scenes: Partial<Record<(typeof sections)[number]["id"], ReactNode>> = {
+// What plays in each scene.
+const scenes: Record<(typeof sections)[number]["id"], ReactNode> = {
   about: <About />,
   services: <Services />,
   experience: <Filmography />,
   projects: <NowShowing />,
+  contact: <PostCredits />,
 };
 
 export default function Home() {
@@ -100,13 +103,10 @@ export default function Home() {
         >
           {sections.map((s) => (
             <Section key={s.id} id={s.id} label={s.label} scene={s.scene}>
-              {scenes[s.id] ?? (
-                <p className="text-reel-faint">
-                  {s.label}: coming in a later batch.
-                </p>
-              )}
+              {scenes[s.id]}
             </Section>
           ))}
+          <EndCredits />
         </main>
       </div>
       {/* Lives in the page (not the layout) so it runs only after the page's

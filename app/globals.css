@@ -227,3 +227,15 @@ body {
     linear-gradient(90deg, rgb(242 234 216 / 0.08) 1px, transparent 1px);
   background-size: 10px 10px;
 }
+
+/* ───────── Admit-one ticket ─────────
+   Semicircle notches punched out of both long edges, like a torn cinema
+   ticket. Two half-width masks, each with one notch at its outer edge. */
+.ticket {
+  border-radius: 4px;
+  mask:
+    radial-gradient(circle 9px at 0 50%, #0000 98%, #000) left / 51% 100%
+      no-repeat,
+    radial-gradient(circle 9px at 100% 50%, #0000 98%, #000) right / 51% 100%
+      no-repeat;
+}
