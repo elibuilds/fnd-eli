@@ -10,7 +10,8 @@ export const profile = {
   shortName: "Eli",
   role: "Software Engineer",
   tagline:
-    "I build fast, reliable web products, from frontend frames to backend reels.",
+    "I build fast, reliable web applications and AI agents, from the interface people use to the APIs, data and automation behind it.",
+  openToWork: true,
   email: "elik.amuzu@gmail.com",
   resume: "/Prince-Elikplim-Amuzu-CV.pdf",
   location: "Accra, Ghana",
@@ -38,24 +39,57 @@ export const education = {
   ],
 };
 
-export const skills = {
-  languages: ["Python", "JavaScript", "TypeScript", "SQL"],
-  tools: [
-    "FastAPI",
-    "Node.js",
-    "React.js",
-    "Next.js",
-    "React Native",
-    "Git",
-    "Figma",
-    "Supabase",
-    "Docker",
-    "Render",
-    "Vercel",
-    "MongoDB",
-    "Shopify",
-    "cPanel",
-  ],
+export const about = {
+  heading: " ",
+  body: "I'm a software engineer and Computer Science student at the University of Ghana, with a minor in Mathematics. I work across the stack, from React and Next.js on the front end to FastAPI and Node.js on the back end, and I've been building autonomous AI agents with the AWS Strands Agents SDK. I currently manage the web presence of Comm Errands, a digital marketing agency, where I handle site performance, SEO and analytics.",
+};
+
+export const stack = [
+  { group: "Languages", items: ["Python", "JavaScript", "TypeScript", "SQL"] },
+  { group: "Frontend", items: ["React", "Next.js", "React Native"] },
+  { group: "Backend", items: ["FastAPI", "Node.js", "Supabase", "MongoDB"] },
+  { group: "AI", items: ["AWS Strands Agents SDK"] },
+  {
+    group: "Tools & platforms",
+    items: [
+      "Git",
+      "Docker",
+      "Vercel",
+      "Render",
+      "Figma",
+      "Shopify",
+      "WordPress",
+      "cPanel",
+    ],
+  },
+];
+
+export const services = [
+  {
+    title: "AI agents",
+    description:
+      "Autonomous agents built with the AWS Strands Agents SDK, with workflows that handle discovery, matching and task coordination on their own.",
+  },
+  {
+    title: "Web development",
+    description:
+      "Responsive websites and storefronts built with Next.js, React and Shopify, designed to load fast on every device.",
+  },
+  {
+    title: "Backend & data",
+    description:
+      "FastAPI and Node.js services for authentication and session tracking, and Python pipelines that turn API data, like Meta's Graph API, into structured data for reporting.",
+  },
+  {
+    title: "Site management & SEO",
+    description:
+      "Ongoing maintenance, technical SEO and analytics tracking that keep sites healthy and visible.",
+  },
+];
+
+export const contact = {
+  heading: "Got a project in mind?",
+  availability: "I'm currently open to new roles and freelance work.",
 };
 
 export type Experience = {
@@ -145,7 +179,8 @@ export const projects: Project[] = [
 
 export const sections = [
   { id: "about", label: "About", scene: "Scene 01" },
-  { id: "experience", label: "Filmography", scene: "Scene 02" },
-  { id: "projects", label: "Now Showing", scene: "Scene 03" },
-  { id: "contact", label: "Post-Credits", scene: "Scene 04" },
+  { id: "services", label: "What I Do", scene: "Scene 02" },
+  { id: "experience", label: "Filmography", scene: "Scene 03" },
+  { id: "projects", label: "Now Showing", scene: "Scene 04" },
+  { id: "contact", label: "Post-Credits", scene: "Scene 05" },
 ] as const;

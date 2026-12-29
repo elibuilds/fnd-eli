@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Short viewports (most 13–14" laptops): tighten the sticky title card. */
+@custom-variant short (@media (max-height: 820px));
+
 /* ───────── Design tokens: "screening room" ───────── */
 @theme {
   /* Surfaces */

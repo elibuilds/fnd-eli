@@ -1,38 +1,71 @@
-import { SceneNav } from "@/components/scene-nav";
+import type { ReactNode } from "react";
+import { About } from "@/components/about";
 import { Section } from "@/components/section";
+import { Services } from "@/components/services";
+import { TitleCard } from "@/components/title-card";
 import { TitleSequence } from "@/components/title-sequence";
 import { profile, sections } from "@/content/profile";
+
+// What plays in each scene. Scenes without an entry show a placeholder.
+const scenes: Partial<Record<(typeof sections)[number]["id"], ReactNode>> = {
+  about: <About />,
+  services: <Services />,
+};
 
 export default function Home() {
   return (
     <div className="mx-auto min-h-dvh max-w-7xl px-6 py-12 md:px-12 md:py-16 lg:py-0">
       <div className="lg:flex lg:justify-between lg:gap-4">
         {/* ── Left: the title card (sticky on desktop) ── */}
-        <header className="lg:sticky lg:top-0 lg:flex lg:max-h-dvh lg:w-[48%] lg:flex-col lg:justify-between lg:py-24">
-          <div>
+        <header className="lg:sticky lg:top-0 lg:flex lg:max-h-dvh lg:w-[48%] lg:flex-col lg:justify-between lg:py-24 lg:short:py-12">
+          <TitleCard scenes={sections}>
             <p data-intro="credit" className="text-sm text-reel-faint italic">
               A film by
             </p>
             <h1
               data-intro="title"
-              className="mt-2 font-display text-5xl leading-none tracking-wide text-reel uppercase sm:text-6xl"
+              className="mt-3 font-display text-5xl leading-none tracking-wide text-reel uppercase sm:text-6xl"
             >
               {profile.name}
             </h1>
             <h2
               data-intro="credit"
-              className="mt-4 text-lg font-medium tracking-tight text-reel sm:text-xl"
+              className="mt-10 text-lg font-medium tracking-tight text-reel sm:text-xl short:mt-6"
             >
               {profile.role}
             </h2>
-            <p data-intro="credit" className="mt-4 max-w-xs leading-normal">
+            <p data-intro="credit" className="mt-6 max-w-sm leading-relaxed">
               {profile.tagline}
             </p>
 
-            <div data-intro="credit">
-              <SceneNav scenes={sections} />
+            <div
+              data-intro="credit"
+              className="mt-12 flex flex-wrap items-center gap-x-3 gap-y-4 short:mt-8"
+            >
+              <a
+                href="#projects"
+                className="rounded-sm bg-cel px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-reel"
+              >
+                View work
+              </a>
+              <a
+                href="#contact"
+                className="rounded-sm border border-reel/25 px-4 py-2 text-sm font-medium text-reel transition-colors hover:border-cel hover:text-cel"
+              >
+                Get in touch
+              </a>
+              {profile.openToWork && (
+                <p className="flex items-center gap-2 text-sm text-reel-faint">
+                  {/* A tally light: the camera is rolling. */}
+                  <span
+                    aria-hidden
+                    className="size-2 rounded-full bg-marquee shadow-[0_0_8px_var(--color-marquee)]"
+                  />
+                  Open to work
+                </p>
+              )}
             </div>
-          </div>
+          </TitleCard>
 
           <ul
             data-intro="credit"
@@ -58,9 +91,11 @@ export default function Home() {
         <main data-intro="reel" className="pt-24 lg:w-[52%] lg:py-24">
           {sections.map((s) => (
             <Section key={s.id} id={s.id} label={s.label} scene={s.scene}>
-              <p className="text-reel-faint">
-                {s.label}: coming in a later batch.
-              </p>
+              {scenes[s.id] ?? (
+                <p className="text-reel-faint">
+                  {s.label}: coming in a later batch.
+                </p>
+              )}
             </Section>
           ))}
         </main>
