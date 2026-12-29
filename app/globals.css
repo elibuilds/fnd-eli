@@ -10,7 +10,7 @@
   /* Text */
   --color-reel: #f2ead8; /* projector-light cream: headings */
   --color-reel-dim: #a9a39a; /* body copy */
-  --color-reel-faint: #6c6862; /* captions, timecodes */
+  --color-reel-faint: #8c867d; /* captions (5:1 on ink) */
 
   /* Accents */
   --color-marquee: #e63946; /* marquee red */
@@ -98,5 +98,76 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ───────── Title sequence gating ─────────
+   An inline script in <head> adds .intro-pending before first paint (only
+   when motion is OK and the intro hasn't played this session). GSAP then
+   takes over. If JS never hydrates, the failsafe reveals everything. */
+.intro-overlay {
+  display: none;
+}
+
+.intro-pending .intro-overlay,
+.intro-playing .intro-overlay {
+  display: block;
+}
+
+.intro-pending [data-intro] {
+  visibility: hidden;
+  animation: intro-failsafe 0s 3.5s forwards;
+}
+
+.intro-pending .intro-overlay {
+  animation: intro-failsafe-hide 0s 3.5s forwards;
+}
+
+/* Last-resort net: never let the overlay outlive the sequence (~2.4s). */
+.intro-playing .intro-overlay {
+  animation: intro-failsafe-hide 0s 6s forwards;
+}
+
+@keyframes intro-failsafe {
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes intro-failsafe-hide {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* ───────── Reel strip (scroll progress) ─────────
+   Sprocket holes are a repeating background; --reel-shift slides them as
+   the page scrolls, like film running through the gate. */
+.reel-strip {
+  border-inline: 1px solid rgb(242 234 216 / 0.12);
+  background-image: linear-gradient(
+    to bottom,
+    rgb(242 234 216 / 0.16) 0 6px,
+    transparent 6px 100%
+  );
+  background-size: 6px 16px;
+  background-repeat: repeat-y;
+  background-position: center var(--reel-shift, 0px);
+}
+
+/* ───────── Rack focus ─────────
+   Wrap a list in .rack and mark each item .rack-item: hovering or focusing
+   one pulls focus to it and lets the others fall soft. */
+@media (hover: hover) {
+  .rack-item {
+    transition:
+      filter 0.35s ease,
+      opacity 0.35s ease;
+  }
+
+  .rack:has(.rack-item:hover) .rack-item:not(:hover),
+  .rack:has(.rack-item:focus-within) .rack-item:not(:focus-within) {
+    filter: blur(1.5px);
+    opacity: 0.45;
   }
 }
