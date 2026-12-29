@@ -1,22 +1,8 @@
+import { ExternalIcon } from "@/components/external-icon";
 import { experience, profile, type Role } from "@/content/profile";
 
 /** Width of the period ("timecode") column on sm+; the company name aligns past it. */
 const PERIOD_COL = "sm:grid-cols-[7.5rem_1fr]";
-
-function ExternalIcon() {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 16 16"
-      className="ml-1 inline-block size-3.5 translate-y-px transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-    >
-      <path d="M5 11 11 5M6 5h5v5" />
-    </svg>
-  );
-}
 
 function RoleRow({ role }: { role: Role }) {
   return (

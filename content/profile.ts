@@ -165,34 +165,46 @@ export const experience: Experience[] = [
   },
 ];
 
+/** Colourway for a project's CSS-drawn poster. */
+export type PosterTone = "marquee" | "cel" | "dusk";
+
 export type Project = {
   title: string;
+  /** Short title set large on the poster; defaults to `title`. */
+  posterTitle?: string;
+  poster: PosterTone;
+  category: string;
   context: string;
   period?: string;
-  href?: string;
-  description: string[];
+  summary: string;
   tags: string[];
+  /** Fill these in and the card shows the links. */
+  links: { repo?: string; live?: string };
 };
 
 export const projects: Project[] = [
   {
     title: "Autonomous Food Rescue AI Agent",
-    context: "Agents for Humans Hackathon · Good Neighbor Track",
-    href: undefined, // TODO: repo link if public
-    description: [
-      "Engineered an autonomous, hyper-local food rescue agent using the AWS Strands Agents SDK to streamline coordination and reduce food waste.",
-      "Designed agentic workflows to automate discovery, matching, and task orchestration for community-focused food rescue operations.",
-    ],
-    tags: ["AWS Strands Agents SDK", "AI Agents", "Agentic Workflows"],
+    posterTitle: "Food Rescue",
+    poster: "marquee",
+    category: "AI agent",
+    context: "Agents for Humans Hackathon, Good Neighbor Track",
+    summary:
+      "An autonomous, hyper-local agent that coordinates community food rescue. Its agentic workflows automate discovery, matching and task orchestration, streamlining coordination to reduce food waste.",
+    tags: ["AWS Strands Agents SDK", "Agentic workflows", "AI agents"],
+    links: { repo: undefined, live: undefined }, // TODO: links if public
   },
   {
     title: "Hospital Resource Allocation",
-    context: "Linear Algebra Coursework",
+    posterTitle: "Allocation",
+    poster: "cel",
+    category: "Optimization model",
+    context: "Linear Algebra coursework",
     period: "02/2026 – 04/2026",
-    description: [
-      "Developed a Python optimization model using linear programming and matrices (Ax ≤ b) to streamline departmental resource allocation such as beds and staff, applying linear algebra to a real-world operations research problem.",
-    ],
-    tags: ["Python", "Linear Programming", "Linear Algebra"],
+    summary:
+      "A Python linear programming model that allocates departmental resources such as beds and staff under real constraints (Ax ≤ b), applying linear algebra to an operations research problem.",
+    tags: ["Python", "Linear programming", "Linear algebra"],
+    links: { repo: undefined, live: undefined }, // TODO: links if public
   },
 ];
 
