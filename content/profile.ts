@@ -92,57 +92,76 @@ export const contact = {
   availability: "I'm currently open to new roles and freelance work.",
 };
 
-export type Experience = {
-  company: string;
-  role: string;
+export type Role = {
+  title: string;
   period: string;
-  href?: string;
   highlights: string[];
   tags: string[];
+};
+
+/** One frame per company; a company you've worked at more than once lists
+ *  every role, newest first. Add `href` to link the company name. */
+export type Experience = {
+  company: string;
+  href?: string;
+  roles: Role[];
 };
 
 export const experience: Experience[] = [
   {
     company: "Comm Errands",
-    role: "Website Manager",
-    period: "10/2026 – Present",
-    highlights: [
-      "Oversee WordPress site management, responsive web design, and ongoing technical optimization for a digital marketing agency.",
-      "Drive search visibility and site health through SEO updates, web analytics tracking, and collaborative troubleshooting.",
+    href: undefined, // TODO: Comm Errands link
+    roles: [
+      {
+        title: "Website Manager",
+        period: "10/2026 – Present",
+        highlights: [
+          "Manage the agency's WordPress site, covering responsive design, technical optimization and ongoing maintenance.",
+          "Improve search visibility and site health through SEO updates, web analytics tracking and troubleshooting with the wider team.",
+        ],
+        tags: ["WordPress", "SEO", "Web analytics"],
+      },
+      {
+        title: "Software Engineer Intern",
+        period: "10/2025 – 12/2025",
+        highlights: [
+          "Built a Shopify storefront end to end, including Liquid theme customization, app integrations and payment gateway setup.",
+          "Implemented a FastAPI server handling authentication and session tracking for an insights reporting dashboard.",
+          "Developed a Python pipeline that retrieves performance metrics from the Meta Insights Graph API and transforms them into structured JSON.",
+        ],
+        tags: ["Shopify", "Liquid", "FastAPI", "Python", "Meta Graph API"],
+      },
     ],
-    tags: ["WordPress", "SEO", "Analytics"],
   },
   {
     company: "Zentrio Solutions",
-    role: "Software Development Intern",
-    period: "09/2026 – 11/2026",
-    highlights: [
-      "Built and integrated frontend features for a startup CRM application in a cross-functional remote team.",
-      "Supported teammates with Git/GitHub practices, PR reviews, and version control troubleshooting.",
+    href: undefined, // TODO: Zentrio Solutions link
+    roles: [
+      {
+        title: "Software Development Intern",
+        period: "09/2026 – 11/2026",
+        highlights: [
+          "Built and integrated frontend features for a startup CRM application as part of a cross-functional remote team.",
+          "Supported teammates with Git and GitHub workflows, pull request reviews and version control troubleshooting.",
+        ],
+        tags: ["Frontend", "Git", "GitHub"],
+      },
     ],
-    tags: ["Frontend", "CRM", "Git"],
   },
   {
     company: "Roveb",
-    role: "Freelance Full-Stack Developer",
-    period: "01/2026 – Present",
     href: undefined, // TODO: Roveb link
-    highlights: [
-      "Architecting and deploying a high-performance portfolio website with fully responsive design across mobile, tablet, and desktop.",
-      "Managing the full project lifecycle, from wireframing and stakeholder requirement gathering to deployment and ongoing maintenance.",
+    roles: [
+      {
+        title: "Freelance Full-Stack Developer",
+        period: "01/2026 – Present",
+        highlights: [
+          "Architected and deployed a high-performance portfolio website, fully responsive across mobile, tablet and desktop.",
+          "Manage the full project lifecycle, from wireframes and stakeholder requirements through deployment and ongoing maintenance.",
+        ],
+        tags: ["Full-stack", "Responsive design", "Client delivery"],
+      },
     ],
-    tags: ["Full-Stack", "Responsive Design", "Client Work"],
-  },
-  {
-    company: "Comm Errands",
-    role: "Software Engineer Intern",
-    period: "10/2025 – 12/2025",
-    highlights: [
-      "Engineered a fully functional Shopify storefront, including Liquid theme customization, app integrations, and payment gateway setup.",
-      "Implemented a FastAPI server to handle authentication and session tracking for an insights reporting dashboard.",
-      "Developed a Python data pipeline to retrieve and transform performance metrics from the Meta Insights Graph API into actionable JSON.",
-    ],
-    tags: ["Shopify", "Liquid", "FastAPI", "Python"],
   },
 ];
 

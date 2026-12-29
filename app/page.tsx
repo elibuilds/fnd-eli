@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { About } from "@/components/about";
+import { Filmography } from "@/components/filmography";
 import { Section } from "@/components/section";
 import { Services } from "@/components/services";
 import { TitleCard } from "@/components/title-card";
@@ -10,6 +11,7 @@ import { profile, sections } from "@/content/profile";
 const scenes: Partial<Record<(typeof sections)[number]["id"], ReactNode>> = {
   about: <About />,
   services: <Services />,
+  experience: <Filmography />,
 };
 
 export default function Home() {
