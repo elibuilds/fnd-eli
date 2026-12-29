@@ -165,12 +165,14 @@ body {
   .rack-item {
     transition:
       filter 0.35s ease,
-      opacity 0.35s ease;
+      opacity 0.35s ease,
+      background-color 0.3s ease,
+      box-shadow 0.3s ease;
   }
 
   .rack:has(.rack-item:hover) .rack-item:not(:hover),
   .rack:has(.rack-item:focus-within) .rack-item:not(:focus-within) {
-    filter: blur(1.5px);
-    opacity: 0.45;
+    filter: blur(1px);
+    opacity: 0.6;
   }
 }

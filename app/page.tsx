@@ -88,7 +88,12 @@ export default function Home() {
         </header>
 
         {/* ── Right: the reel (scrolling content) ── */}
-        <main data-intro="reel" className="pt-24 lg:w-[52%] lg:py-24">
+        {/* On desktop the first scene starts level with the centred title card's
+            first line (half the viewport minus half the card's height). */}
+        <main
+          data-intro="reel"
+          className="pt-24 lg:w-[52%] lg:pt-[calc(50dvh-12.75rem)] lg:pb-24 lg:short:pt-[calc(50dvh-11.75rem)]"
+        >
           {sections.map((s) => (
             <Section key={s.id} id={s.id} label={s.label} scene={s.scene}>
               {scenes[s.id] ?? (
