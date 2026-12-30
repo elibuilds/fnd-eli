@@ -1,42 +1,62 @@
-import { cacheLife } from "next/cache";
-import { profile, site } from "@/content/profile";
+import { experience, profile, projects } from "@/content/profile";
 
-/** Cached so the page stays prerendered; refreshed daily, so it rolls over. */
-async function getYear() {
-  "use cache";
-  cacheLife("days");
-  return new Date().getFullYear();
-}
+type Credit = [role: string, name: string];
 
-const credits: [role: string, name: string][] = [
-  ["Directed by", profile.name],
-  ["Built with", "Next.js, React, TypeScript"],
-  ["Styled with", "Tailwind CSS"],
-  ["Motion by", "GSAP"],
-  ["Typefaces", "Anton, Geist"],
-  ["Filmed on location in", profile.location],
+const groups: { heading: string; credits: Credit[] }[] = [
+  {
+    heading: "Cast",
+    credits: experience.flatMap(({ company, roles }) =>
+      roles.map((r): Credit => [r.title, company]),
+    ),
+  },
+  {
+    heading: "Featuring",
+    credits: projects.map((p): Credit => [p.title, p.context]),
+  },
+  {
+    heading: "Crew",
+    credits: [
+      ["Directed by", profile.name],
+      ["Built with", "Next.js, React, TypeScript"],
+      ["Styled with", "Tailwind CSS"],
+      ["Motion by", "GSAP"],
+      ["Typefaces", "Anton, Geist"],
+      ["Filmed on location in", profile.location],
+    ],
+  },
+  { heading: "Special thanks", credits: [["To you", "for watching"]] },
 ];
 
 /**
- * The footer as a film's closing credits: role right-aligned, name
- * left-aligned, either side of a centre gutter.
+ * The closing credits: role right-aligned, name left-aligned, either side
+ * of a centre gutter. Plain content; RollingCredits makes it roll.
  */
-export async function EndCredits() {
-  const year = await getYear();
-
+export function EndCredits() {
   return (
-    <footer className="mt-8 pb-16 text-sm lg:mt-0">
-      <dl className="grid grid-cols-[1fr_1fr] gap-x-4 gap-y-2">
-        {credits.map(([role, name]) => (
-          <div key={role} className="contents">
-            <dt className="text-right text-reel-faint">{role}</dt>
-            <dd className="text-reel">{name}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="mt-10 text-center text-xs text-reel-faint">
-        © {year} {site.name}. No frames were harmed in the making of this site.
+    <div className="mx-auto max-w-2xl px-6 text-sm sm:text-base">
+      <p className="text-center font-display text-4xl tracking-wide text-reel uppercase sm:text-5xl">
+        {profile.name}
       </p>
-    </footer>
+      <p className="mt-2 text-center text-reel-faint italic">as</p>
+      <p className="mt-2 text-center font-display text-2xl tracking-wide text-cel uppercase">
+        {profile.role}
+      </p>
+
+      {groups.map(({ heading, credits }) => (
+        <section key={heading} className="mt-20">
+          <h3 className="text-center text-xs font-medium tracking-[0.3em] text-cel uppercase">
+            {heading}
+          </h3>
+          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3">
+            {credits.map(([role, name]) => (
+              <div key={role + name} className="contents">
+                <dt className="text-right text-reel-faint">{role}</dt>
+                <dd className="text-reel">{name}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </div>
   );
 }

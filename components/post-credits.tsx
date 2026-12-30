@@ -1,5 +1,6 @@
 import { CopyEmail } from "@/components/copy-email";
-import { contact, profile } from "@/content/profile";
+import { contact, profile, site } from "@/content/profile";
+import { getYear } from "@/lib/get-year";
 
 /** The CV download as an admit-one cinema ticket (shape in globals.css). */
 function Ticket() {
@@ -31,12 +32,28 @@ function Ticket() {
   );
 }
 
-export function PostCredits() {
+/**
+ * The scene after the credits: how to get in touch. Centred, full width,
+ * the last thing in the film.
+ */
+export async function PostCredits() {
+  const year = await getYear();
+
   return (
-    <div>
-      <h3 className="text-2xl leading-snug font-medium tracking-tight text-reel sm:text-3xl">
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="flex min-h-dvh scroll-mt-0 flex-col items-center justify-center px-6 py-24 text-center"
+    >
+      <p data-slate className="text-xs text-cel">
+        Post-credits scene
+      </p>
+      <h2
+        id="contact-heading"
+        className="mt-4 text-3xl leading-snug font-medium tracking-tight text-reel sm:text-4xl"
+      >
         {contact.heading}
-      </h3>
+      </h2>
       {profile.openToWork && (
         <p className="mt-3 flex items-start gap-2 text-reel-faint">
           <span
@@ -47,7 +64,7 @@ export function PostCredits() {
         </p>
       )}
 
-      <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+      <div className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
         <a
           href={`mailto:${profile.email}`}
           className="text-xl font-medium break-all text-reel underline decoration-cel/50 underline-offset-[6px] transition-colors hover:text-cel hover:decoration-cel sm:text-2xl"
@@ -60,6 +77,25 @@ export function PostCredits() {
       <div className="mt-12">
         <Ticket />
       </div>
-    </div>
+
+      <ul aria-label="Social media" className="mt-12 flex gap-6 text-sm">
+        {profile.socials.map((s) => (
+          <li key={s.label}>
+            <a
+              href={s.href}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="text-reel-faint transition-colors hover:text-cel"
+            >
+              {s.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <p className="mt-16 text-xs text-reel-faint">
+        © {year} {site.name}. No frames were harmed in the making of this site.
+      </p>
+    </section>
   );
 }

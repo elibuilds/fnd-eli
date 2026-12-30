@@ -41,7 +41,7 @@ export const education = {
 
 export const about = {
   heading: " ",
-  body: "I'm a software engineer and Computer Science student at the University of Ghana, with a minor in Mathematics. I work across the stack, from React and Next.js on the front end to FastAPI and Node.js on the back end, and I've been building autonomous AI agents with the AWS Strands Agents SDK. I currently manage the web presence of Comm Errands, a digital marketing agency, where I handle site performance, SEO and analytics.",
+  body: "I'm a software engineer and Computer Science student at the University of Ghana, with a minor in Mathematics. I work across the stack, from React and Next.js on the front end to FastAPI and Node.js on the back end, and I've been building autonomous AI agents with the AWS Strands Agents SDK. I currently manage the web presence of four companies in Ghana, working as Website Manager at a digital marketing agency, where I handle site performance, SEO and analytics.",
 };
 
 export const stack = [
