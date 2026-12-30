@@ -8,12 +8,13 @@ export function ThanksForWatching() {
   return (
     <div className="grid min-h-dvh place-items-center px-6 text-center">
       <div>
-        <p
+        <h2
+          id="thanks-heading"
           data-thanks
           className="font-display text-6xl leading-none tracking-wide text-reel uppercase sm:text-8xl"
         >
           Thanks for watching
-        </p>
+        </h2>
         <p data-thanks className="mt-6 text-reel-faint italic">
           A film by {profile.name}
         </p>

@@ -52,6 +52,7 @@ export function SceneNav({
               <a
                 href={`#${s.id}`}
                 aria-current={isActive ? "location" : undefined}
+                aria-label={`${s.scene}: ${s.label}`}
                 className="group flex items-center gap-4 py-2.5 short:py-2"
               >
                 <span

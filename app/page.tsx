@@ -28,6 +28,12 @@ const mainSections = sections.filter(
 export default function Home() {
   return (
     <>
+      <a
+        href="#content"
+        className="fixed top-4 left-4 z-[70] -translate-y-24 rounded-sm bg-cel px-4 py-2 text-sm font-medium text-ink focus-visible:translate-y-0"
+      >
+        Skip to content
+      </a>
       <div className="mx-auto min-h-dvh max-w-7xl px-6 py-12 md:px-12 md:py-16 lg:py-0">
         <div className="lg:flex lg:justify-between lg:gap-4">
           {/* ── Left: the title card (sticky on desktop) ── */}
@@ -42,12 +48,12 @@ export default function Home() {
               >
                 {profile.name}
               </h1>
-              <h2
+              <p
                 data-intro="credit"
                 className="mt-10 text-lg font-medium tracking-tight text-reel sm:text-xl short:mt-6"
               >
                 {profile.role}
-              </h2>
+              </p>
               <p data-intro="credit" className="mt-6 max-w-sm leading-relaxed">
                 {profile.tagline}
               </p>
@@ -64,7 +70,7 @@ export default function Home() {
                 </a>
                 <a
                   href="#contact"
-                  className="rounded-sm border border-reel/25 px-4 py-2 text-sm font-medium text-reel transition-colors hover:border-cel hover:text-cel"
+                  className="rounded-sm border border-reel/40 px-4 py-2 text-sm font-medium text-reel transition-colors hover:border-cel hover:text-cel"
                 >
                   Get in touch
                 </a>
@@ -95,6 +101,7 @@ export default function Home() {
                     className="text-sm text-reel-faint transition-colors hover:text-cel"
                   >
                     {s.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </li>
               ))}
@@ -105,8 +112,10 @@ export default function Home() {
           {/* On desktop the first scene starts level with the centred title card's
             first line (half the viewport minus half the card's height). */}
           <main
+            id="content"
+            tabIndex={-1}
             data-intro="reel"
-            className="pt-24 lg:w-[52%] lg:pt-[calc(50dvh-12.75rem)] lg:pb-24 lg:short:pt-[calc(50dvh-11.75rem)]"
+            className="pt-24 outline-none lg:w-[52%] lg:pt-[calc(50dvh-12.75rem)] lg:pb-24 lg:short:pt-[calc(50dvh-11.75rem)]"
           >
             {mainSections.map((s) => (
               <Section key={s.id} id={s.id} label={s.label} scene={s.scene}>

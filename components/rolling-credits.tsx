@@ -49,8 +49,10 @@ export function RollingCredits({
         });
 
         // Arrival: the card fades up and its spacing settles.
+        // Opacity, not autoAlpha, here and below: the card's heading stays
+        // in the accessibility tree while it is faded out.
         gsap.from("[data-thanks]", {
-          autoAlpha: 0,
+          opacity: 0,
           letterSpacing: "0.12em",
           stagger: 0.15,
           ease: "power2.out",
@@ -78,7 +80,7 @@ export function RollingCredits({
           .addLabel("roll")
           .to(
             title.current,
-            { autoAlpha: 0, y: -120, duration: 0.3, ease: "power1.in" },
+            { opacity: 0, y: -120, duration: 0.3, ease: "power1.in" },
             "roll",
           )
           // Stop with the last credit just past mid-screen: the post-credits scene
@@ -100,7 +102,7 @@ export function RollingCredits({
     <section
       ref={stage}
       data-ending="thanks"
-      aria-label="Thanks for watching"
+      aria-labelledby="thanks-heading"
       className="relative pb-24"
     >
       <div ref={title}>{card}</div>

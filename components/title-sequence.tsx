@@ -102,7 +102,7 @@ export function TitleSequence() {
         type="button"
         data-skip
         onClick={() => tl.current?.progress(1)}
-        className="pointer-events-auto absolute right-6 bottom-[calc(10vh+1rem)] rounded-sm border border-reel/30 bg-black/60 px-4 py-2 text-sm text-reel transition-colors hover:border-cel hover:text-cel"
+        className="pointer-events-auto absolute right-6 bottom-[calc(10vh+1rem)] rounded-sm border border-reel/40 bg-black/60 px-4 py-2 text-sm text-reel transition-colors hover:border-cel hover:text-cel"
       >
         Skip intro
       </button>

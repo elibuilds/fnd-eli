@@ -14,7 +14,10 @@ function Ticket() {
       className="group inline-block rounded-sm drop-shadow-[0_10px_24px_rgb(0_0_0/0.5)]"
     >
       <span className="ticket inline-flex items-stretch bg-cel text-ink transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-1 group-focus-visible:-translate-y-1">
-        <span className="flex items-center border-r-2 border-dashed border-ink/30 px-3">
+        <span
+          aria-hidden
+          className="flex items-center border-r-2 border-dashed border-ink/30 px-3"
+        >
           <span className="rotate-180 font-display text-xs tracking-widest uppercase [writing-mode:vertical-rl]">
             Admit one
           </span>
@@ -88,6 +91,7 @@ export async function PostCredits() {
               className="text-reel-faint transition-colors hover:text-cel"
             >
               {s.label}
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </li>
         ))}
