@@ -48,12 +48,13 @@ export function RollingCredits({
           top: "100%",
         });
 
-        // Arrival: the card fades up and its spacing settles.
+        // Arrival: the card fades up and settles (a transform, so scrolling
+        // doesn't re-lay out the text each frame).
         // Opacity, not autoAlpha, here and below: the card's heading stays
         // in the accessibility tree while it is faded out.
         gsap.from("[data-thanks]", {
           opacity: 0,
-          letterSpacing: "0.12em",
+          scale: 1.08,
           stagger: 0.15,
           ease: "power2.out",
           scrollTrigger: {

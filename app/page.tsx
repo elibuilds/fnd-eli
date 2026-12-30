@@ -4,6 +4,7 @@ import { Filmography } from "@/components/filmography";
 import { Finale } from "@/components/finale";
 import { FrameAdvance } from "@/components/frame-advance";
 import { NowShowing } from "@/components/now-showing";
+import { PersonSchema } from "@/components/person-schema";
 import { Section } from "@/components/section";
 import { Services } from "@/components/services";
 import { TitleCard } from "@/components/title-card";
@@ -130,6 +131,7 @@ export default function Home() {
         elements have hydrated; they style them inline. */}
       <TitleSequence />
       <FrameAdvance />
+      <PersonSchema />
     </>
   );
 }

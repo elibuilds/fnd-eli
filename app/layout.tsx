@@ -3,6 +3,7 @@ import { Anton, Geist, Geist_Mono } from "next/font/google";
 import { ReelStrip } from "@/components/reel-strip";
 import { profile, site } from "@/content/profile";
 import { introGateScript } from "@/lib/intro";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -21,19 +22,42 @@ const anton = Anton({
   subsets: ["latin"],
 });
 
+const title = `${profile.name} · ${profile.role}`;
+
+// Social images come from app/opengraph-image.tsx (Twitter falls back to it).
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: `${profile.name} · ${profile.role}`,
+    default: title,
     template: `%s · ${site.name}`,
   },
   description: profile.tagline,
   applicationName: site.name,
-  authors: [{ name: profile.name }],
+  authors: [{ name: profile.name, url: siteUrl }],
+  creator: profile.name,
+  keywords: [
+    profile.name,
+    profile.role,
+    "Full-stack developer",
+    "AI agents",
+    "Next.js",
+    "React",
+    "FastAPI",
+    "Web developer in Ghana",
+    profile.location,
+  ],
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
+    url: "/",
     siteName: site.name,
-    title: `${profile.name} · ${profile.role}`,
+    locale: "en_US",
+    title,
+    description: profile.tagline,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
     description: profile.tagline,
   },
 };

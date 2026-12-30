@@ -57,7 +57,13 @@ export function TitleSequence() {
         },
         "-=0.25",
       )
-      .from(title, { letterSpacing: "0.12em", duration: 1.1 }, "<")
+      // The name settles as the gate opens. A transform, not letter-spacing,
+      // so it doesn't re-lay out the page on every frame.
+      .from(
+        title,
+        { scale: 1.06, transformOrigin: "left center", duration: 1.1 },
+        "<",
+      )
       .to(
         credits,
         { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.08 },
