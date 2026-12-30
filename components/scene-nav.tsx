@@ -5,8 +5,18 @@ import { cn } from "@/lib/cn";
 
 type Scene = { id: string; label: string; scene: string };
 
-/** Desktop scene index. Highlights the scene currently on screen. */
-export function SceneNav({ scenes }: { scenes: readonly Scene[] }) {
+/**
+ * Desktop scene index. Highlights the scene currently on screen. TitleCard
+ * decides when it's revealed; its space is always reserved, so nothing
+ * shifts when it fades in.
+ */
+export function SceneNav({
+  scenes,
+  revealed,
+}: {
+  scenes: readonly Scene[];
+  revealed: boolean;
+}) {
   const [active, setActive] = useState(scenes[0]?.id);
 
   useEffect(() => {
@@ -27,8 +37,14 @@ export function SceneNav({ scenes }: { scenes: readonly Scene[] }) {
   }, [scenes]);
 
   return (
-    <nav aria-label="Scenes" className="hidden lg:block">
-      <ol className="mt-16 w-max">
+    <nav
+      aria-label="Scenes"
+      className={cn(
+        "hidden translate-y-2 opacity-0 transition duration-500 ease-out lg:block",
+        revealed && "translate-y-0 opacity-100",
+      )}
+    >
+      <ol className="mt-12 w-max short:mt-8">
         {scenes.map((s) => {
           const isActive = s.id === active;
           return (
@@ -36,7 +52,8 @@ export function SceneNav({ scenes }: { scenes: readonly Scene[] }) {
               <a
                 href={`#${s.id}`}
                 aria-current={isActive ? "location" : undefined}
-                className="group flex items-center gap-4 py-3"
+                aria-label={`${s.scene}: ${s.label}`}
+                className="group flex items-center gap-4 py-2.5 short:py-2"
               >
                 <span
                   className={cn(

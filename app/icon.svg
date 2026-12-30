@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- buildwitheli: a cel-gold "E" on theatre black, with the tally light -->
+  <rect width="32" height="32" rx="7" fill="#0b0b0f"/>
+  <path fill="#f4b942" d="M8 7h15v4.5h-9.5v2.25H21v4.5h-7.5v2.25H23V25H8z"/>
+  <circle cx="26.5" cy="5.5" r="2.5" fill="#e63946"/>
+</svg>
